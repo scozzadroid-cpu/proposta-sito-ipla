@@ -25,24 +25,32 @@
 
 :root {
   color-scheme: light;
-  --carta: #f2f4ef;
-  --carta-2: #e7ece3;
-  --inchiostro: #16211a;
-  --inchiostro-2: #3b4a40;
-  --bosco: #2c5a3b;
-  --bosco-tinta: #d3e2cc;
-  --curva: #85501f;
-  --curva-tinta: #ecdcc8;
-  --acqua: #1b5487;
-  --acqua-forte: #0f3c66;
-  --linea: #c3ccc0;
-  --avviso-fondo: #fbeeb0;
-  --avviso-testo: #2b2410;
-  --avviso-bordo: #c9a92c;
-  --piede-fondo: #1d3326;
-  --piede-testo: #e2ebe1;
-  --piede-link: #c4e4cc;
-  --fuoco: #1b5487;
+  /* Colori ripresi dal foglio di stile di www.ipla.org (tema "ipla"):
+     #f76d0f arancio primario, #b44c06 e #a14405 aranci scuri, #cc5607,
+     #444444 testo, #666666 testo secondario, #ffffff fondo, #f7f7f7 piede,
+     #dddddd linee, #3e9b52 verde. Dove serve il contrasto AA sono scuriti. */
+  --carta: #ffffff;
+  --carta-2: #f7f7f7;
+  --inchiostro: #444444;
+  --inchiostro-2: #666666;
+  --titoli: #b44c06;
+  --marca: #f76d0f;
+  --bosco: #2f7d41;
+  --bosco-tinta: #e1f0e4;
+  --curva: #a14405;
+  --curva-tinta: #fde4d0;
+  --carte: #666666;
+  --link: #b44c06;
+  --link-forte: #a14405;
+  --stato: #cc5607;
+  --linea: #dddddd;
+  --avviso-fondo: #333333;
+  --avviso-testo: #ffffff;
+  --avviso-bordo: #ffd23f;
+  --piede-fondo: #f7f7f7;
+  --piede-testo: #444444;
+  --piede-link: #b44c06;
+  --fuoco: #a14405;
 
   --f-testo: "Alegreya", "Iowan Old Style", Georgia, serif;
   --f-titoli: "Sofia Sans Condensed", "Arial Narrow", sans-serif-condensed, sans-serif;
@@ -55,24 +63,28 @@
 @media (prefers-color-scheme: dark) {
   :root {
     color-scheme: dark;
-    --carta: #121a15;
-    --carta-2: #19241d;
-    --inchiostro: #e2eae1;
-    --inchiostro-2: #b6c3b8;
-    --bosco: #96cca4;
-    --bosco-tinta: #1f3428;
-    --curva: #dcab7e;
-    --curva-tinta: #39291b;
-    --acqua: #95c4f0;
-    --acqua-forte: #c3defa;
-    --linea: #33433a;
-    --avviso-fondo: #3a3213;
-    --avviso-testo: #f7ecc1;
-    --avviso-bordo: #8c7620;
-    --piede-fondo: #0d1410;
-    --piede-testo: #dde7dc;
-    --piede-link: #b3dcbe;
-    --fuoco: #95c4f0;
+    --carta: #262626;
+    --carta-2: #303030;
+    --inchiostro: #eeeeee;
+    --inchiostro-2: #bbbbbb;
+    --titoli: #f98a3f;
+    --marca: #f76d0f;
+    --bosco: #6cc17f;
+    --bosco-tinta: #233f2b;
+    --curva: #f98a3f;
+    --curva-tinta: #4a2a14;
+    --carte: #bbbbbb;
+    --link: #f98a3f;
+    --link-forte: #ffa566;
+    --stato: #f98a3f;
+    --linea: #484848;
+    --avviso-fondo: #f6d55c;
+    --avviso-testo: #222222;
+    --avviso-bordo: #c9a92c;
+    --piede-fondo: #1e1e1e;
+    --piede-testo: #dddddd;
+    --piede-link: #f98a3f;
+    --fuoco: #ffa566;
   }
 }
 
@@ -97,19 +109,19 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-::selection { background: var(--bosco-tinta); color: var(--inchiostro); }
+::selection { background: var(--curva-tinta); color: var(--inchiostro); }
 
 img, svg { max-width: 100%; height: auto; display: block; }
 
 /* ---------- link e fuoco ---------- */
 
 a {
-  color: var(--acqua);
+  color: var(--link);
   text-decoration-line: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.18em;
 }
-a:hover { color: var(--acqua-forte); text-decoration-thickness: 2px; }
+a:hover { color: var(--link-forte); text-decoration-thickness: 2px; }
 
 :focus-visible {
   outline: 3px solid var(--fuoco);
@@ -130,14 +142,14 @@ a:hover { color: var(--acqua-forte); text-decoration-thickness: 2px; }
   font-size: 1.125rem;
 }
 .salta:focus { top: 1rem; color: var(--carta); }
-.salta:focus-visible { outline-color: var(--avviso-bordo); }
+.salta:focus-visible { outline-color: var(--marca); }
 
 /* ---------- avviso di proposta non ufficiale ---------- */
 
 .avviso {
   background: var(--avviso-fondo);
   color: var(--avviso-testo);
-  border-bottom: 2px solid var(--avviso-bordo);
+  border-bottom: 4px solid var(--avviso-bordo);
   font-family: var(--f-titoli);
   font-size: 1.0625rem;
   line-height: 1.4;
@@ -150,12 +162,13 @@ a:hover { color: var(--acqua-forte); text-decoration-thickness: 2px; }
 }
 .avviso strong { font-weight: 750; }
 .avviso a { color: inherit; font-weight: 700; text-decoration-thickness: 2px; }
-.avviso a:hover { color: inherit; }
+.avviso a:hover { color: inherit; text-decoration-thickness: 3px; }
+.avviso :focus-visible { outline-color: var(--avviso-bordo); }
 
 /* ---------- testata ---------- */
 
 .testata {
-  border-bottom: 1px solid var(--linea);
+  border-bottom: 4px solid var(--marca);
 }
 .testata-interno {
   max-width: var(--larghezza);
@@ -184,7 +197,7 @@ a:hover { color: var(--acqua-forte); text-decoration-thickness: 2px; }
   font-weight: 820;
   letter-spacing: 0.02em;
   line-height: 1;
-  color: var(--bosco);
+  color: var(--titoli);
 }
 .marchio-nome {
   font-size: 1rem;
@@ -233,11 +246,11 @@ a:hover { color: var(--acqua-forte); text-decoration-thickness: 2px; }
   text-decoration: none;
   border-bottom: 3px solid transparent;
 }
-.nav a:hover { color: var(--bosco); border-bottom-color: var(--linea); }
+.nav a:hover { color: var(--link); border-bottom-color: var(--linea); }
 .nav a[aria-current="page"] {
-  color: var(--bosco);
+  color: var(--link);
   font-weight: 720;
-  border-bottom-color: var(--bosco);
+  border-bottom-color: var(--stato);
 }
 
 @media (max-width: 63.99rem) {
@@ -266,7 +279,7 @@ main:focus { outline: none; }
 
 h1, h2, h3, h4 {
   font-family: var(--f-titoli);
-  color: var(--inchiostro);
+  color: var(--titoli);
   line-height: 1.08;
   text-wrap: balance;
   font-variant-numeric: lining-nums;
@@ -288,6 +301,7 @@ h3 {
   font-size: clamp(1.3rem, 1.2rem + 0.4vw, 1.5rem);
   font-weight: 700;
   margin: 2rem 0 0.4rem;
+  color: var(--inchiostro);
 }
 p { margin: 0 0 1rem; text-wrap: pretty; }
 
@@ -418,7 +432,7 @@ p { margin: 0 0 1rem; text-wrap: pretty; }
 .indice { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linea); }
 .indice li { border-bottom: 1px solid var(--linea); }
 .indice a { display: flex; align-items: center; min-height: 44px; text-decoration: none; color: var(--inchiostro); }
-.indice a:hover { color: var(--acqua); text-decoration: underline; }
+.indice a:hover { color: var(--link); text-decoration: underline; }
 
 /* nota "Fonte": come il riferimento del foglio su una carta */
 .fonte {
@@ -486,7 +500,7 @@ p { margin: 0 0 1rem; text-wrap: pretty; }
 .c-suolo { background-image: linear-gradient(var(--curva-tinta) 0 30%, var(--curva) 30% 36%, var(--curva-tinta) 36% 64%, var(--curva) 64% 70%, var(--curva-tinta) 70%); }
 .c-gestioni { background-image: conic-gradient(var(--bosco) 25%, transparent 0 50%, var(--bosco) 0 75%, transparent 0); background-size: 10px 10px; opacity: 0.9; }
 .c-patologie { background-image: radial-gradient(circle, var(--curva) 0 1.6px, transparent 2px); background-size: 7px 7px; }
-.c-carte { border-color: var(--acqua); background-color: transparent; background-image: linear-gradient(var(--acqua) 1px, transparent 1px), linear-gradient(90deg, var(--acqua) 1px, transparent 1px); background-size: 10px 10px; opacity: 0.85; }
+.c-carte { border-color: var(--carte); background-color: transparent; background-image: linear-gradient(var(--carte) 1px, transparent 1px), linear-gradient(90deg, var(--carte) 1px, transparent 1px); background-size: 10px 10px; opacity: 0.85; }
 
 /* titolo di sezione con campione */
 .titolo-tema {
@@ -560,7 +574,7 @@ p { margin: 0 0 1rem; text-wrap: pretty; }
   font-size: 1.5rem;
   font-weight: 760;
   line-height: 1.2;
-  color: var(--bosco);
+  color: var(--titoli);
   font-variant-numeric: lining-nums tabular-nums;
 }
 
@@ -680,6 +694,7 @@ p { margin: 0 0 1rem; text-wrap: pretty; }
   font-size: 1.0625rem;
   line-height: 1.45;
   margin-top: 0;
+  border-top: 4px solid var(--marca);
 }
 .piede a { color: var(--piede-link); }
 .piede a:hover { color: var(--piede-testo); }
@@ -697,7 +712,7 @@ p { margin: 0 0 1rem; text-wrap: pretty; }
 .piede h2 { color: var(--piede-testo); font-size: 1.25rem; font-weight: 720; margin: 0 0 0.5rem; }
 .piede ul { list-style: none; margin: 0; padding: 0; }
 .piede li a { display: inline-flex; align-items: center; min-height: 44px; }
-.piede .sigla { font-size: 2.5rem; font-weight: 820; letter-spacing: 0.02em; line-height: 1; margin: 0 0 0.5rem; color: var(--piede-link); }
+.piede .sigla { font-size: 2.5rem; font-weight: 820; letter-spacing: 0.02em; line-height: 1; margin: 0 0 0.5rem; color: var(--titoli); }
 .piede address { font-style: normal; }
 .piede-nota {
   grid-column: 1 / -1;
@@ -743,4 +758,4 @@ p { margin: 0 0 1rem; text-wrap: pretty; }
   .margine-fisso { order: -1; }
   .corpo-pagina { padding-top: 1.5rem; }
 }
-.c-comunicazione { background-color: transparent; border-color: var(--acqua); border-style: dotted; border-width: 2px; }
+.c-comunicazione { background-color: transparent; border-color: var(--link); border-style: dotted; border-width: 2px; }
