@@ -386,47 +386,62 @@ p { margin: 0 0 1rem; text-wrap: pretty; }
   }
 }
 
-/* ---------- foto (Wikimedia Commons, con didascalia e licenza) ---------- */
+/* ---------- foto di IPLA (caricate da www.ipla.org) ---------- */
 
-.foto { margin: 1.5rem 0 2rem; }
-.foto img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
+/* gli originali hanno gli angoli arrotondati e trasparenti: si ritagliano */
+.ritaglio {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1;
+  border-radius: 3px;
   background: var(--linea);
-  border-radius: 2px;
 }
-.foto figcaption {
-  margin-top: 0.5rem;
+.ritaglio img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.1);
+}
+.foto, .mosaico { margin: 0 0 1.5rem; }
+.foto figcaption, .mosaico figcaption {
+  margin-top: 0.375rem;
   font-family: var(--f-titoli);
-  font-size: 0.9375rem;
+  font-size: 0.875rem;
   line-height: 1.4;
   color: var(--inchiostro-2);
-  max-width: 60ch;
 }
-.foto figcaption a { color: inherit; }
-.foto figcaption a[rel="license"] { white-space: nowrap; }
-.foto-apertura figcaption {
-  position: relative;
-  background: var(--carta);
-  padding: 0.375rem 0.75rem 0.375rem 0;
-  margin-top: 0;
-  max-width: none;
+.foto figcaption a, .mosaico figcaption a { color: inherit; }
+.foto figcaption a:hover, .mosaico figcaption a:hover { color: var(--link-forte); }
+.foto { width: 13.75rem; max-width: 100%; }
+.mosaico ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
 }
-.foto figcaption a:hover { color: var(--link-forte); }
-
-.apertura-foto .foto-apertura { margin: 2rem 0 0; position: relative; }
-.apertura-foto .foto-apertura img { aspect-ratio: 4 / 3; }
+.mosaico-apertura { max-width: 28rem; margin: 2rem 0 0; position: relative; }
+.mosaico-apertura figcaption { position: relative; background: var(--carta); padding: 0.25rem 0.75rem 0.25rem 0; display: inline-block; }
+.prosa .mosaico ul, .prosa .mosaico li { margin: 0; padding: 0; }
+.prosa .mosaico li::before { content: none; }
+.mosaico-riga { max-width: 52rem; margin-top: 1.5rem; }
+@media (min-width: 40rem) {
+  .mosaico-riga ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (min-width: 48rem) {
+  .prosa .foto { float: right; margin: 0.375rem 0 1rem 1.75rem; }
+  .prosa section, .prosa .sezione-tema { display: flow-root; }
+  .prosa section ul, .prosa section ol, .prosa section .fonte { display: flow-root; }
+}
 @media (min-width: 60rem) {
   .apertura-foto .apertura-interno {
     display: grid;
-    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
     gap: clamp(2rem, 1rem + 3vw, 4.5rem);
     align-items: center;
   }
-  .apertura-foto .foto-apertura { margin: 0; }
-  .apertura-foto .curve-img { opacity: 0.7; }
+  .apertura-foto .mosaico-apertura { margin: 0; justify-self: end; width: 100%; }
 }
 @media (max-width: 47.99rem) {
   .apertura-foto .curve-img { display: none; }
