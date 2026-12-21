@@ -731,7 +731,7 @@ p { margin: 0 0 1rem; text-wrap: pretty; }
 
 .elenco-link { list-style: none; margin: 0 0 1.5rem; padding: 0; max-width: var(--misura); border-top: 1px solid var(--linea); }
 .elenco-link li { border-bottom: 1px solid var(--linea); }
-.elenco-link a { display: flex; align-items: center; min-height: 48px; padding: 0.35rem 0; }
+.elenco-link a { display: flex; align-items: center; gap: 0 0.3em; flex-wrap: wrap; min-height: 48px; padding: 0.35rem 0; }
 .elenco-link .desc { display: block; font-size: 1rem; color: var(--inchiostro-2); padding-bottom: 0.5rem; margin-top: -0.25rem; }
 
 .progetti { list-style: none; margin: 0 0 1.5rem; padding: 0; max-width: 60rem; border-top: 1px solid var(--linea); }
